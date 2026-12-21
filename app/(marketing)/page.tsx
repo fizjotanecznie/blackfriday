@@ -1,4 +1,3 @@
-import DiscountCode from "@/components/DiscountCode";
 import VideoPlayer from "@/components/VideoPlayer";
 
 /**
@@ -8,11 +7,7 @@ const CONFIG = {
   logoSrc: "/logo.png",
   logoAlt: "fizjotanecznie",
   heading: "ZOBACZ, JAK WYGLĄDA TRENING DLA TANCERZY",
-  ctaText: "Dołącz do platformy",
-  ctaUrl: "https://treningi.fizjotanecznie.pl/pl_PL/products/czlonkostwo-fizjotanecznie",
-  discountValue: "-30%",
-  discountCode: "BF30",
-  microcopy: "Nowy trening co tydzień · anulujesz w każdej chwili",
+  ctaText: "Zapisy od nowego roku",
 
   // Wybierz "hls" (stream HLS .m3u8), "embed" (fasada YouTube/Vimeo/Bunny) lub "mp4" (natywny plik MP4)
   videoVariant: "hls" as "hls" | "embed" | "mp4",
@@ -25,20 +20,14 @@ const CONFIG = {
   termsUrl: "https://treningi.fizjotanecznie.pl/pl_PL/regulamin",
 };
 
-function CtaButton() {
+function CtaBanner() {
   return (
-    <a
-      href={CONFIG.ctaUrl}
-      className="group inline-flex min-h-[60px] w-full max-w-[400px] items-center justify-center gap-3 rounded-xl bg-brand px-8 py-4 text-center text-[20px] font-extrabold uppercase tracking-wide text-white shadow-[0_0_32px_rgba(228,22,121,0.55)] ring-1 ring-inset ring-white/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-hover hover:shadow-[0_0_44px_rgba(228,22,121,0.8)] active:translate-y-0 active:scale-[0.98] active:bg-brand-active focus:outline-none focus-visible:ring-4 focus-visible:ring-white sm:min-h-[64px] sm:w-auto sm:min-w-[360px] sm:px-10 sm:text-[21px]"
+    <div
+      role="status"
+      className="inline-flex min-h-[60px] w-full max-w-[440px] select-none items-center justify-center rounded-xl bg-brand px-8 py-4 text-center text-[19px] font-extrabold uppercase tracking-wide text-white shadow-[0_0_32px_rgba(228,22,121,0.55)] ring-1 ring-inset ring-white/25 sm:min-h-[64px] sm:w-auto sm:min-w-[360px] sm:px-10 sm:text-[21px]"
     >
       <span>{CONFIG.ctaText}</span>
-      <span
-        aria-hidden="true"
-        className="text-[22px] leading-none transition-transform duration-200 group-hover:translate-x-1"
-      >
-        →
-      </span>
-    </a>
+    </div>
   );
 }
 
@@ -63,18 +52,9 @@ export default function LandingPage() {
           {CONFIG.heading}
         </h1>
 
-        {/* [ PRZYCISK CTA ] + kod rabatowy + mikrocopy */}
+        {/* [ CTA – zapisy od nowego roku ] */}
         <div className="mt-5 flex w-full flex-col items-center sm:mt-7">
-          <CtaButton />
-          <DiscountCode
-            code={CONFIG.discountCode}
-            discount={CONFIG.discountValue}
-          />
-          {CONFIG.microcopy && (
-            <p className="mt-2.5 text-center text-xs font-medium text-neutral-400 sm:text-sm">
-              {CONFIG.microcopy}
-            </p>
-          )}
+          <CtaBanner />
         </div>
 
         {/* ┌──────────── WIDEO 16:9 ────────────┐ */}
@@ -100,13 +80,9 @@ export default function LandingPage() {
           )}
         </div>
 
-        {/* [ PRZYCISK CTA ] (powtórzony – dla osób, które obejrzały wideo) */}
+        {/* [ CTA – powtórzone pod wideo ] */}
         <div className="mt-7 flex w-full flex-col items-center sm:mt-9">
-          <CtaButton />
-          <DiscountCode
-            code={CONFIG.discountCode}
-            discount={CONFIG.discountValue}
-          />
+          <CtaBanner />
         </div>
       </div>
 
